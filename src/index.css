@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --base: #0e1014;
+  --surface: #151920;
+  --card: #1b2029;
+  --line: #2a3140;
+  --ink: #e9edf3;
+  --muted: #9aa4b2;
+  --accent: #34d399;
+  --accent-ink: #08130d;
+  --accent-soft: #143a2c;
+  --good: #34d399;
+  --good-soft: #143a2c;
+  --warn: #fbbf24;
+  --warn-soft: #3b2f12;
+  --danger: #f87171;
+  --danger-soft: #3b1a1c;
+}
+
+html.light {
+  color-scheme: light;
+  --base: #f4f6f9;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --line: #e2e6ee;
+  --ink: #141821;
+  --muted: #5c6675;
+  --accent: #059669;
+  --accent-ink: #ffffff;
+  --accent-soft: #d8f3e8;
+  --good: #059669;
+  --good-soft: #d8f3e8;
+  --warn: #b45309;
+  --warn-soft: #fdf0d5;
+  --danger: #dc2626;
+  --danger-soft: #fde4e4;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
+  }
+
+  body {
+    @apply bg-base text-ink;
+    font-family:
+      -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+      sans-serif;
+    min-height: 100dvh;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+
+  button {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-card;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-medium transition active:scale-[0.98] disabled:opacity-50 disabled:active:scale-100;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-accent-ink;
+  }
+
+  .btn-ghost {
+    @apply border border-line bg-surface text-ink;
+  }
+
+  .btn-soft {
+    @apply bg-accentSoft text-accent;
+  }
+
+  .btn-danger {
+    @apply border border-dangerSoft bg-dangerSoft text-danger;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-surface px-3 py-2.5 text-base text-ink outline-none transition placeholder:text-muted focus:border-accent;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm text-muted;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+
+  .section-title {
+    @apply text-lg font-semibold text-ink;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
