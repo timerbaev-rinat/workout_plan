@@ -119,6 +119,51 @@ npm run preview
 ссылается на `public/icons/icon-192.png`, `icon-512.png`, `maskable-*.png`,
 `apple-touch-icon.png`.
 
+## Деплой
+
+### GitHub Pages
+
+Project-сайт Pages живёт по подпути `/<repo>/`, поэтому сборка для Pages делается
+отдельным режимом: `npm run build:pages` (Vite `--mode ghpages` подставляет
+`base = /workout_plan_fin/`, а `scope` и `start_url` манифеста наследуют его).
+Роутер получает `basename` из `import.meta.env.BASE_URL`, поэтому прямые ссылки
+вида `/workout_plan_fin/plans` работают.
+
+Порядок:
+
+1. Settings → Pages → Source: **GitHub Actions**.
+2. Запушить в `main`/`master` — workflow
+   `.github/workflows/deploy-pages.yml` соберёт `dist`, добавит `404.html`
+   (SPA-fallback для прямых ссылок) и опубликует артефакт.
+3. Проверить `https://<user>.github.io/<repo>/`.
+
+Локальная проверка Pages-сборки:
+
+```bash
+npm run build:pages
+npm run preview:pages
+```
+
+Если репозиторий переименован, поменяйте `GH_PAGES_BASE` в `vite.config.ts`.
+
+### Cloudflare Workers
+
+```bash
+npm run build
+npx wrangler deploy
+```
+
+`wrangler.jsonc` публикует `./dist` как статику с SPA-fallback
+(`not_found_handling: single-page-application`), поэтому `base` остаётся `/`.
+
+### Офлайн-проверка PWA
+
+Офлайн работает только на собранной версии по HTTPS (или `localhost`):
+в dev-режиме service worker отключён (`devOptions.enabled: false`), а по
+`http://192.168.x.x` браузер его не зарегистрирует. На iOS приложение нужно
+добавить на экран «Домой» из Safari, один раз открыть с сетью до полной
+загрузки, и только после этого проверять в авиарежиме.
+
 ## Структура
 
 - `src/data/` — контент из ТЗ: планы, библиотека упражнений, категории конструктора,

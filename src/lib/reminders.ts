@@ -2,6 +2,9 @@ import { REMINDER_LAST_KEY } from './constants';
 import { toKey } from './dates';
 import type { ReminderSettings, ScheduledSession } from '../types';
 
+/** Иконка уведомления должна учитывать base: на GitHub Pages это подпуть. */
+const NOTIFICATION_ICON = `${import.meta.env.BASE_URL}icons/icon-192.png`;
+
 export type PermissionState = NotificationPermission | 'unsupported';
 
 export function reminderPermission(): PermissionState {
@@ -73,7 +76,7 @@ export function maybeSendReminder(
     try {
       new Notification(title, {
         body,
-        icon: '/icons/icon-192.png',
+        icon: NOTIFICATION_ICON,
         tag: 'workout-reminder',
       });
       return true;

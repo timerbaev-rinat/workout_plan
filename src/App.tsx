@@ -22,6 +22,12 @@ import { SessionPage } from './pages/SessionPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { useAppStore } from './store/useAppStore';
 
+/**
+ * На GitHub Pages приложение живёт по подпути (`/workout_plan_fin/`),
+ * поэтому роутеру нужен basename, совпадающий с базой сборки.
+ */
+const ROUTER_BASENAME = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
+
 function Splash() {
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center gap-3 bg-base px-6">
@@ -73,7 +79,7 @@ export default function App() {
   }
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={ROUTER_BASENAME}>
       <InstallBanner />
       <Routes>
         <Route element={<Layout />}>

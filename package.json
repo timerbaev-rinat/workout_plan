@@ -7,7 +7,9 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:pages": "tsc --noEmit && vite build --mode ghpages",
     "preview": "vite preview",
+    "preview:pages": "vite preview --base /workout_plan_fin/",
     "icons": "node scripts/gen-icons.mjs"
   },
   "dependencies": {
